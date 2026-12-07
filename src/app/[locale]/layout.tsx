@@ -14,6 +14,7 @@ import { Footer } from '@/components/layout/Footer'
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp'
 import { MobileBottomBar } from '@/components/layout/MobileBottomBar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
+import { Preloader } from '@/components/layout/Preloader'
 import { JsonLd } from '@/components/seo/JsonLd'
 
 const arabic = IBM_Plex_Sans_Arabic({
@@ -71,6 +72,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dirFor(locale)} className={`${arabic.variable} ${latin.variable}`}>
       <body className="min-h-screen bg-paper text-ink">
+        <Preloader label={t.buttons.loading} />
         <a
           href="#main"
           className="sr-only z-[60] rounded-full bg-navy px-4 py-2 text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
