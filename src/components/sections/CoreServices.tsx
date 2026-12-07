@@ -40,7 +40,7 @@ export function CoreServices({
       id="services"
       aria-labelledby={hideHeading ? undefined : 'services-title'}
       aria-label={hideHeading ? t.services.title : undefined}
-      className={cn('scroll-mt-24 bg-white', hideHeading ? 'py-14 sm:py-20' : 'py-20 sm:py-28')}
+      className={cn('scroll-mt-24 bg-white/70', hideHeading ? 'py-14 sm:py-20' : 'py-20 sm:py-28')}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {!hideHeading && (
