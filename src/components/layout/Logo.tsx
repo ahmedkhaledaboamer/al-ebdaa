@@ -14,7 +14,7 @@ export function Logo({ brand, tone = 'light' }: { brand: Dictionary['brand']; to
       <span className="flex flex-col leading-tight">
         <span className={`text-[0.95rem] font-bold tracking-tight ${dark ? 'text-white' : 'text-navy'}`}>{brand.name}</span>
         <span
-          className={`mt-0.5 text-[11px] font-medium uppercase tracking-[0.08em] rtl:normal-case rtl:tracking-normal ${
+          className={`mt-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] rtl:normal-case rtl:tracking-normal ${
             dark ? 'text-gold/80' : 'text-gold-700'
           }`}
         >

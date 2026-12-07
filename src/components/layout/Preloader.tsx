@@ -16,7 +16,7 @@ const script = `(function(){
     setTimeout(function(){
       el.classList.add('is-done');
       setTimeout(function(){el.style.display='none';},1000);
-    },Math.max(0,450-(Date.now()-start)));
+    },0);
   }
   if(document.readyState!=='loading')hide();else document.addEventListener('DOMContentLoaded',hide);
   setTimeout(hide,1800);
@@ -33,7 +33,7 @@ export function Preloader({ label }: { label: string }) {
             <span className="pl-ring pl-ring-2" aria-hidden />
             <div className="pl-badge">
               {/* eslint-disable-next-line @next/next/no-img-element -- must paint before hydration */}
-              <img src="/images/logo-mark.png" alt="" width={120} height={79} fetchPriority="high" />
+              <img src="/images/logo-preloader.webp" alt="" width={120} height={79} decoding="async" />
             </div>
           </div>
           <div className="pl-bar" aria-hidden>

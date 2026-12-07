@@ -89,7 +89,7 @@ export function ContactSection({
               </div>
             </div>
 
-            <dl className="space-y-6 p-6 sm:p-8">
+            <div className="space-y-6 p-6 sm:p-8">
               <InfoRow icon={<Phone className="h-4 w-4" aria-hidden />} label={info.phoneLabel}>
                 <a href={telHref} dir="ltr" className="text-2xl font-bold tracking-tight text-white hover:text-gold">
                   {site.phoneDisplay}
@@ -128,7 +128,7 @@ export function ContactSection({
               <InfoRow icon={<Clock className="h-4 w-4" aria-hidden />} label={info.hoursLabel}>
                 <span className="text-white/90">{info.hours}</span>
               </InfoRow>
-            </dl>
+            </div>
 
             <div className="grid grid-cols-2 gap-3 border-t border-white/10 p-6 sm:px-8">
               <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={buttonClass('whatsapp', 'md', 'w-full')}>
@@ -156,8 +156,8 @@ function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; ch
         {icon}
       </span>
       <div className="flex min-w-0 flex-col items-start">
-        <dt className="text-sm text-white/55">{label}</dt>
-        <dd className="mt-1 flex flex-col items-start">{children}</dd>
+        <p className="text-sm text-white/55">{label}</p>
+        <div className="mt-1 flex flex-col items-start">{children}</div>
       </div>
     </div>
   )

@@ -4,7 +4,7 @@ import { useState, type FormEvent, type InputHTMLAttributes } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 
 import type { ContactPayload, Dictionary, Locale } from '@/types'
-import { validateContact, type ContactErrors } from '@/lib/utils'
+import { validateContact, type ContactErrors } from '@/lib/contact'
 import { buttonClass } from '@/components/ui/Button'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
@@ -95,7 +95,7 @@ export function ContactForm({
         className="sm:col-span-2"
       />
       <div className="sm:col-span-2">
-        <label htmlFor="cf-service" className="text-sm font-medium text-navy">
+        <label htmlFor="cf-service" className="text-sm font-semibold text-navy">
           {f.service}
         </label>
         <select id="cf-service" name="service" defaultValue={defaultService ?? ''} className={`${fieldClass} h-12`}>
@@ -109,7 +109,7 @@ export function ContactForm({
         </select>
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="cf-message" className="text-sm font-medium text-navy">
+        <label htmlFor="cf-message" className="text-sm font-semibold text-navy">
           {f.message}
         </label>
         <textarea id="cf-message" name="message" rows={4} maxLength={2000} className={`${fieldClass} resize-y py-3`} />
@@ -146,7 +146,7 @@ function Field({
   const id = `cf-${name}`
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-sm font-medium text-navy">
+      <label htmlFor={id} className="text-sm font-semibold text-navy">
         {label}
         {hint && <span className="ms-1 font-normal text-muted">({hint})</span>}
       </label>

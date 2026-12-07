@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from 'react'
 
-import { cn } from '@/lib/utils'
+// clsx, not cn(): no conflicting classes here, and it keeps tailwind-merge out of the browser.
+import { clsx as cn } from 'clsx'
 
 type Tone = 'success' | 'gold' | 'navy'
 

@@ -6,7 +6,8 @@ import { Globe } from 'lucide-react'
 
 import type { Locale } from '@/types'
 import { localeCookie, otherLocale } from '@/lib/i18n/config'
-import { cn } from '@/lib/utils'
+// clsx, not cn(): tailwind-merge is not needed here and would ship ~9 KB to the browser.
+import { clsx as cn } from 'clsx'
 
 /** Links to the same page in the other locale by swapping the first path segment. */
 export function LanguageSwitcher({
@@ -31,7 +32,7 @@ export function LanguageSwitcher({
       href={href}
       hrefLang={other}
       lang={other}
-      aria-label={ariaLabel}
+      title={ariaLabel}
       onClick={() => {
         document.cookie = `${localeCookie}=${other}; path=/; max-age=31536000; samesite=lax`
       }}
@@ -44,6 +45,8 @@ export function LanguageSwitcher({
     >
       <Globe className="h-4 w-4 opacity-70" aria-hidden />
       {label}
+      {/* Accessible name starts with the visible text (WCAG 2.5.3 label-in-name). */}
+      <span className="sr-only"> – {ariaLabel}</span>
     </Link>
   )
 }

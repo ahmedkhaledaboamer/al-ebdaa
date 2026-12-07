@@ -1,4 +1,5 @@
-import { cn } from '@/lib/utils'
+// clsx, not cn(): no conflicting classes here, and it keeps tailwind-merge out of the browser.
+import { clsx as cn } from 'clsx'
 
 export function SectionHeading({
   title,
@@ -23,9 +24,9 @@ export function SectionHeading({
       <H
         id={id}
         className={cn(
-          'text-balance text-3xl font-bold leading-[1.25] tracking-tight sm:text-4xl lg:text-[2.75rem]',
+          'text-balance font-bold leading-[1.25] tracking-tight',
+          as === 'h1' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-[2.75rem]',
           tone === 'dark' ? 'text-white' : 'text-navy',
-          as === 'h1' && 'text-4xl sm:text-5xl lg:text-6xl'
         )}
       >
         {title}

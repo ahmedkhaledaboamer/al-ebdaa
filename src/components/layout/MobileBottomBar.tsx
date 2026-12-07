@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 /** Sticky Call / WhatsApp bar on small screens. */
 export function MobileBottomBar({ callLabel, whatsappLabel }: { callLabel: string; whatsappLabel: string }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line bg-paper/90 p-3 backdrop-blur-xl lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line bg-paper p-3 lg:hidden">
       <a href={telHref} className="flex h-12 items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white">
         <Phone className="h-4 w-4" aria-hidden />
         {callLabel}

@@ -1,8 +1,5 @@
-'use client'
-
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
-import { m, useReducedMotion } from 'framer-motion'
 import { BadgeCheck, Building2, Crown } from 'lucide-react'
 
 import type { Dictionary } from '@/types'
@@ -16,7 +13,9 @@ export function HeroVisual({ status: s, imageAlt }: { status: Dictionary['hero']
         <Image
           src={heroImage}
           alt={imageAlt}
-          priority
+          preload
+          fetchPriority="high"
+          loading="eager"
           placeholder="blur"
           sizes="(min-width: 1024px) 40vw, 90vw"
           className="h-full w-full object-cover"
@@ -49,7 +48,7 @@ export function HeroVisual({ status: s, imageAlt }: { status: Dictionary['hero']
             </div>
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/15">
-            <Progress />
+            <div className="hero-progress h-full rounded-full bg-gold ltr:origin-left rtl:origin-right" />
           </div>
         </div>
       </Float>
@@ -72,31 +71,14 @@ function GlassCard({ icon, title, meta, badge }: { icon: ReactNode; title: strin
   )
 }
 
+/**
+ * Entrance fade + gentle float, in pure CSS (see .hero-float in globals.css) so the hero
+ * ships no JavaScript. The float only runs on large screens and stops for reduced motion.
+ */
 function Float({ children, delay, className }: { children: ReactNode; delay: number; className?: string }) {
-  const reduce = useReducedMotion()
   return (
-    <m.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 10 }}
-      animate={reduce ? undefined : { opacity: 1, y: [0, -6, 0] }}
-      transition={{
-        opacity: { duration: 0.3, delay: 0.15 + delay * 0.1, ease: [0.23, 1, 0.32, 1] },
-        y: { duration: 6, delay, repeat: Infinity, ease: 'easeInOut' },
-      }}
-    >
+    <div className={`hero-float ${className ?? ''}`} style={{ '--float-delay': `${delay}s` } as CSSProperties}>
       {children}
-    </m.div>
-  )
-}
-
-function Progress() {
-  const reduce = useReducedMotion()
-  return (
-    <m.div
-      className="h-full rounded-full bg-gold ltr:origin-left rtl:origin-right"
-      initial={reduce ? false : { scaleX: 0.2 }}
-      animate={{ scaleX: 0.68 }}
-      transition={{ duration: 0.3, delay: 0.5, ease: [0.23, 1, 0.32, 1] }}
-    />
+    </div>
   )
 }

@@ -1,15 +1,15 @@
 'use client'
 
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
-import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BriefcaseBusiness, Check, House, TrendingUp, type LucideIcon } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
 import { localePath } from '@/lib/i18n/config'
 import { whatsappHref } from '@/lib/site'
-import { cn } from '@/lib/utils'
+// clsx, not cn(): tailwind-merge is not needed here and would ship ~9 KB to the browser.
+import { clsx as cn } from 'clsx'
 import { buttonClass } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
@@ -25,12 +25,9 @@ const VISUALS: Record<string, { icon: LucideIcon; image: StaticImageData; positi
   business: { icon: BriefcaseBusiness, image: businessImg, position: 'object-center' },
 }
 
-const EASE = [0.23, 1, 0.32, 1] as const
-
 export function AudienceTabs({ locale, audience }: { locale: Locale; audience: Dictionary['audience'] }) {
   const tabs = audience.tabs
   const [active, setActive] = useState(0)
-  const reduce = useReducedMotion()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   const tab = tabs[active]
   const visual = VISUALS[tab.id] ?? VISUALS.residents
@@ -48,12 +45,6 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
     refs.current[next]?.focus()
   }
 
-  const fade = (y = 8) => ({
-    initial: reduce ? false : ({ opacity: 0, y } as const),
-    animate: { opacity: 1, y: 0 },
-    exit: reduce ? { opacity: 0 } : { opacity: 0, y: -y },
-    transition: { duration: 0.28, ease: EASE },
-  })
 
   return (
     <section aria-labelledby="audience-title" className="relative overflow-hidden bg-gold-50 py-20 sm:py-28">
@@ -75,8 +66,10 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
           role="tablist"
           aria-labelledby="audience-title"
           onKeyDown={onKey}
-          className="mx-auto mt-10 grid w-full max-w-2xl grid-cols-3 gap-1 rounded-2xl border border-gold/25 bg-white/80 p-1.5 shadow-soft backdrop-blur"
+          className="relative mx-auto mt-10 grid w-full max-w-2xl grid-cols-3 gap-1 rounded-2xl border border-gold/25 bg-white/80 p-1.5 shadow-soft backdrop-blur"
         >
+          {/* One pill that slides under the selected tab (CSS transform, see .tab-pill). */}
+          <span aria-hidden className="tab-pill" style={{ '--tab': active, '--tabs': tabs.length } as CSSProperties} />
           {tabs.map((tb, i) => {
             const Icon = VISUALS[tb.id]?.icon ?? House
             const selected = i === active
@@ -98,13 +91,6 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                   selected ? 'text-white' : 'text-navy hover:bg-gold-50'
                 )}
               >
-                {selected && (
-                  <m.span
-                    layoutId="audience-pill"
-                    className="absolute inset-0 rounded-xl bg-navy shadow-[0_8px_20px_-10px_rgb(11_31_58/0.7)]"
-                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }}
-                  />
-                )}
                 <Icon className={cn('relative hidden h-4 w-4 sm:block', selected ? 'text-gold' : 'text-gold-700')} aria-hidden />
                 <span className="relative whitespace-nowrap">{tb.label}</span>
               </button>
@@ -120,15 +106,7 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
           className="mt-10 grid overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-line lg:grid-cols-12"
         >
           <div className="relative min-h-72 overflow-hidden sm:min-h-96 lg:col-span-5 lg:min-h-[32rem]">
-            <AnimatePresence initial={false}>
-              <m.div
-                key={tab.id}
-                className="absolute inset-0"
-                initial={reduce ? false : { opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5, ease: EASE }}
-              >
+            <div key={tab.id} className="anim-zoom-in absolute inset-0 bg-navy-900">
                 <Image
                   src={visual.image}
                   alt=""
@@ -137,12 +115,10 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className={cn('object-cover', visual.position)}
                 />
-              </m.div>
-            </AnimatePresence>
+            </div>
             <div className="absolute inset-0 bg-linear-to-t from-navy-900/80 via-navy-900/10 to-transparent" />
 
-            <AnimatePresence mode="wait" initial={false}>
-              <m.div key={tab.id} {...fade(10)} className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7">
+            <div key={tab.id} className="anim-enter absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7">
                 <div className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-2.5 pe-4 text-white shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-navy-900">
                     <visual.icon className="h-5 w-5" aria-hidden />
@@ -154,13 +130,11 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                     </span>
                   </span>
                 </div>
-              </m.div>
-            </AnimatePresence>
+            </div>
           </div>
 
           <div className="flex flex-col p-7 sm:p-10 lg:col-span-7 lg:p-12">
-            <AnimatePresence mode="wait" initial={false}>
-              <m.div key={tab.id} {...fade()} className="flex flex-1 flex-col">
+            <div key={tab.id} className="anim-enter flex flex-1 flex-col">
                 <h3 className="text-balance text-2xl font-bold leading-snug tracking-tight text-navy sm:text-3xl">
                   {tab.headline}
                 </h3>
@@ -170,7 +144,7 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                   {tab.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-3 rounded-xl border border-line bg-paper px-4 py-3.5 font-medium text-navy"
+                      className="flex items-center gap-3 rounded-xl border border-line bg-paper px-4 py-3.5 font-semibold text-navy"
                     >
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/15">
                         <Check className="h-3.5 w-3.5 text-gold-700" strokeWidth={3} aria-hidden />
@@ -201,8 +175,7 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                     />
                   </Link>
                 </div>
-              </m.div>
-            </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

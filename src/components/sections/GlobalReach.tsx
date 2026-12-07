@@ -8,6 +8,7 @@ import { whatsappHref } from '@/lib/site'
 import { getReachMap } from '@/lib/worldMap'
 import { buttonClass } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
+import { PauseOffscreen } from '@/components/ui/PauseOffscreen'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 
 const GOLD = '#c9a24b'
@@ -28,6 +29,7 @@ export function GlobalReach({ locale, t }: { locale: Locale; t: Dictionary }) {
 
   return (
     <section aria-labelledby="reach-title" className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-28">
+      <PauseOffscreen />
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 start-[-10%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(36_70_111/0.55),transparent)]" />
         <div className="glow-drift absolute -bottom-40 end-[5%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(201_162_75/0.16),transparent)]" />
@@ -70,13 +72,25 @@ export function GlobalReach({ locale, t }: { locale: Locale; t: Dictionary }) {
           </div>
         </Reveal>
 
-        <div className="lg:col-span-7">
+        <div className="relative lg:col-span-7">
+          {/* Land dots: a cached file, lazy-loaded so it never competes with the top of the page. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed */}
+          <img
+            src="/reach-dots.svg"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+            width={map.width}
+            height={map.height}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />
           <svg
             viewBox={`0 0 ${map.width} ${map.height}`}
             role="img"
             aria-label={r.mapLabel}
             direction="ltr"
-            className="h-auto w-full overflow-visible"
+            className="relative h-auto w-full overflow-visible"
           >
             <defs>
               {map.cities.map((c) => (
@@ -99,8 +113,6 @@ export function GlobalReach({ locale, t }: { locale: Locale; t: Dictionary }) {
               </radialGradient>
             </defs>
 
-            {/* Land */}
-            <image href="/reach-dots.svg" x="0" y="0" width={map.width} height={map.height} preserveAspectRatio="none" />
 
             {/* Arcs */}
             <g fill="none" strokeLinecap="round">

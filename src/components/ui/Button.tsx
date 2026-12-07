@@ -1,6 +1,5 @@
 import type { AnchorHTMLAttributes } from 'react'
 
-import { cn } from '@/lib/utils'
 
 type Variant = 'whatsapp' | 'gold' | 'navy' | 'outline' | 'outlineLight'
 type Size = 'md' | 'lg'
@@ -21,8 +20,31 @@ const sizes: Record<Size, string> = {
   lg: 'h-13 px-7 text-base',
 }
 
+/**
+ * Conflict groups an override may replace (display, horizontal padding, height, width).
+ * A tiny stand-in for tailwind-merge, which would add ~9 KB to every client bundle
+ * that renders a button.
+ */
+const GROUPS: [RegExp, string][] = [
+  [/^(hidden|block|inline-block|flex|inline-flex|grid)$/, 'display'],
+  [/^px-/, 'px'],
+  [/^h-/, 'h'],
+  [/^w-/, 'w'],
+]
+
+function groupOf(cls: string) {
+  const i = cls.lastIndexOf(':')
+  const utility = cls.slice(i + 1)
+  const hit = GROUPS.find(([re]) => re.test(utility))
+  return hit ? `${cls.slice(0, i + 1)}${hit[1]}` : null
+}
+
 export function buttonClass(variant: Variant = 'navy', size: Size = 'md', className?: string) {
-  return cn(base, variants[variant], sizes[size], className)
+  const own = `${base} ${variants[variant]} ${sizes[size]}`
+  if (!className) return own
+  const overridden = new Set(className.split(/\s+/).map(groupOf).filter(Boolean))
+  const kept = own.split(' ').filter((c) => !overridden.has(groupOf(c)))
+  return `${kept.join(' ')} ${className}`
 }
 
 /** An external, tel: or wa.me action styled as a button. */

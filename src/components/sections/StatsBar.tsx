@@ -11,7 +11,7 @@ export function StatsBar({ t }: { t: Dictionary }) {
   return (
     <section aria-label="Stats" className="relative z-10 -mt-24 px-4 sm:px-6 lg:-mt-28 lg:px-8">
       <div className="mx-auto max-w-6xl rounded-[1.75rem] bg-linear-to-b from-white to-white/70 p-px shadow-[0_30px_60px_-30px_rgb(11_31_58/0.45)]">
-        <dl className="grid grid-cols-2 overflow-hidden rounded-[calc(1.75rem-1px)] bg-white lg:grid-cols-4">
+        <div className="grid grid-cols-2 overflow-hidden rounded-[calc(1.75rem-1px)] bg-white lg:grid-cols-4">
           {t.stats.map((s, i) => {
             const Icon = ICONS[i] ?? Award
             return (
@@ -28,18 +28,18 @@ export function StatsBar({ t }: { t: Dictionary }) {
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <div className="flex min-w-0 flex-col">
-                  <dt className="order-2 mt-1 text-sm leading-snug text-muted">{s.label}</dt>
-                  <dd className="order-1 text-3xl font-extrabold leading-none tracking-tight text-navy tabular-nums sm:text-[2.5rem]">
+                  <p className="order-2 mt-1 text-sm leading-snug text-muted">{s.label}</p>
+                  <p className="order-1 text-3xl font-extrabold leading-none tracking-tight text-navy tabular-nums sm:text-[2.5rem]">
                     <span dir="ltr" className="inline-flex items-baseline">
                       <CountUp value={s.value} />
                       <span className="ms-0.5 text-gold">{s.suffix}</span>
                     </span>
-                  </dd>
+                  </p>
                 </div>
               </div>
             )
           })}
-        </dl>
+        </div>
       </div>
     </section>
   )

@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
+// clsx, not cn(): tailwind-merge is not needed here and would ship ~9 KB to the browser.
+import { clsx as cn } from 'clsx'
 
 const R = 27
 const CIRC = 2 * Math.PI * R
@@ -48,7 +49,7 @@ export function ScrollToTop({ label }: { label: string }) {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
       }}
       className={cn(
-        'group fixed bottom-24 start-4 z-30 h-16 w-16 rounded-full bg-white/90 shadow-[0_14px_34px_-14px_rgb(11_31_58/0.55)] backdrop-blur-md transition-[opacity,transform] duration-300 ease-out-strong lg:bottom-6 lg:start-6',
+        'group fixed bottom-24 start-4 z-30 h-16 w-16 rounded-full bg-white shadow-[0_14px_34px_-14px_rgb(11_31_58/0.55)] transition-[opacity,transform] duration-300 ease-out-strong lg:bottom-6 lg:start-6',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       )}
     >

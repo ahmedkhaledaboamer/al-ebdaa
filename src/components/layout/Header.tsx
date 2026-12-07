@@ -4,14 +4,14 @@ import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { m, useReducedMotion } from 'framer-motion'
 import { Menu, Phone } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
 import { navItems } from '@/lib/nav'
 import { localePath } from '@/lib/i18n/config'
 import { site, telHref, whatsappHref } from '@/lib/site'
-import { cn } from '@/lib/utils'
+// clsx, not cn(): tailwind-merge is not needed here and would ship ~9 KB to the browser.
+import { clsx as cn } from 'clsx'
 import { buttonClass } from '@/components/ui/Button'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -31,7 +31,6 @@ function sectionOf(pathname: string) {
 export function Header({ locale, t }: { locale: Locale; t: HeaderDict }) {
   const pathname = usePathname() || `/${locale}`
   const activePath = sectionOf(pathname)
-  const reduce = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
@@ -48,7 +47,7 @@ export function Header({ locale, t }: { locale: Locale; t: HeaderDict }) {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
         <div
           className={cn(
-            'pointer-events-auto mx-auto flex h-16 max-w-7xl items-center gap-3 rounded-full border bg-white/95 ps-2.5 pe-2.5 backdrop-blur-xl transition-[box-shadow,border-color,background-color] duration-300 sm:ps-3',
+            'pointer-events-auto mx-auto flex h-16 max-w-7xl items-center gap-3 rounded-full border bg-white ps-2.5 pe-2.5 transition-[box-shadow,border-color,background-color] duration-300 sm:ps-3',
             scrolled
               ? 'border-line bg-white shadow-[0_18px_50px_-22px_rgb(11_31_58/0.45)]'
               : 'border-white/60 shadow-[0_10px_40px_-18px_rgb(0_0_0/0.45)]'
@@ -65,11 +64,9 @@ export function Header({ locale, t }: { locale: Locale; t: HeaderDict }) {
                 return (
                   <li key={item.key} className="relative">
                     {active && (
-                      <m.span
-                        layoutId="nav-pill"
+                      <span
                         aria-hidden
                         className="absolute inset-0 rounded-full bg-navy shadow-[0_6px_16px_-8px_rgb(11_31_58/0.7)]"
-                        transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
                       />
                     )}
                     <Link

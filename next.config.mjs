@@ -17,6 +17,10 @@ const staticAssetCache = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // Inline the (small, ~14 KB gzip) stylesheet into the HTML so it does not block first paint.
+    inlineCss: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,

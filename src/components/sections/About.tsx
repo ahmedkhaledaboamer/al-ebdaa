@@ -62,7 +62,7 @@ export function About({
             <h3 className="text-sm font-semibold text-gold-700">{t.about.valuesLabel}</h3>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               {t.about.values.map((v) => (
-                <li key={v} className="flex items-center gap-2 font-medium text-navy">
+                <li key={v} className="flex items-center gap-2 font-semibold text-navy">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden />
                   {v}
                 </li>

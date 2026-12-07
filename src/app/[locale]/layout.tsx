@@ -16,11 +16,11 @@ import { MobileBottomBar } from '@/components/layout/MobileBottomBar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { Preloader } from '@/components/layout/Preloader'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { MotionProvider } from '@/components/motion/MotionProvider'
 
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
-  weight: ['400', '500', '600', '700'],
+  // 500 is not used (font-medium was folded into font-semibold): one less file to download.
+  weight: ['400', '600', '700'],
   variable: '--font-arabic',
   display: 'swap',
 })
@@ -29,6 +29,8 @@ const latin = Inter({
   subsets: ['latin'],
   variable: '--font-latin',
   display: 'swap',
+  // Arabic is the primary language; Latin glyphs can swap in without competing for bandwidth.
+  preload: false,
 })
 
 export function generateStaticParams() {
@@ -46,7 +48,6 @@ export const metadata: Metadata = {
       { url: '/favicon.ico?v=2', sizes: '48x48' },
       { url: '/icons/favicon-32.png?v=2', sizes: '32x32', type: 'image/png' },
       { url: '/icons/favicon-96.png?v=2', sizes: '96x96', type: 'image/png' },
-      { url: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
     ],
     shortcut: '/favicon.ico?v=2',
     apple: '/icons/apple-touch-icon.png?v=2',
@@ -81,13 +82,11 @@ export default async function LocaleLayout({
           {t.buttons.skipToContent}
         </a>
         <div aria-hidden className="scroll-progress" />
-        <MotionProvider>
-          <Header locale={locale} t={{ nav: t.nav, buttons: t.buttons, brand: t.brand }} />
-          <main id="main" className="pb-20 lg:pb-0">
-            {children}
-          </main>
-          <Footer locale={locale} t={t} />
-        </MotionProvider>
+        <Header locale={locale} t={{ nav: t.nav, buttons: t.buttons, brand: t.brand }} />
+        <main id="main" className="pb-20 lg:pb-0">
+          {children}
+        </main>
+        <Footer locale={locale} t={t} />
         <FloatingWhatsApp label={t.buttons.whatsappFloating} />
         <ScrollToTop label={t.buttons.backToTop} />
         <MobileBottomBar callLabel={t.buttons.call} whatsappLabel={t.buttons.whatsapp} />

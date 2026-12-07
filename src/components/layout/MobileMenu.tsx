@@ -1,8 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { ChevronRight, Phone, X } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
@@ -27,7 +26,14 @@ export function MobileMenu({
   t: Pick<Dictionary, 'nav' | 'buttons' | 'brand'>
   activePath: string
 }) {
-  const reduce = useReducedMotion()
+  // Stay mounted for the 200ms exit animation after `open` turns false.
+  const [rendered, setRendered] = useState(open)
+  if (open && !rendered) setRendered(true)
+  useEffect(() => {
+    if (open || !rendered) return
+    const id = setTimeout(() => setRendered(false), 200)
+    return () => clearTimeout(id)
+  }, [open, rendered])
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -44,18 +50,13 @@ export function MobileMenu({
   }, [open, onClose])
 
   return (
-    <AnimatePresence>
-      {open && (
-        <m.div
+    rendered && (
+        <div
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
           aria-label={t.nav.home}
-          className="fixed inset-0 z-50 flex flex-col bg-paper min-[1180px]:hidden"
-          initial={reduce ? false : { opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          className={`fixed inset-0 z-50 flex flex-col bg-paper min-[1180px]:hidden ${open ? 'menu-in' : 'menu-out'}`}
         >
           <div className="flex h-[72px] items-center justify-between border-b border-line px-4 sm:px-6">
             <Logo brand={t.brand} />
@@ -97,8 +98,7 @@ export function MobileMenu({
             </a>
             <LanguageSwitcher locale={locale} label={t.buttons.switchLocale} ariaLabel={t.buttons.switchLocaleLabel} />
           </div>
-        </m.div>
-      )}
-    </AnimatePresence>
+        </div>
+      )
   )
 }

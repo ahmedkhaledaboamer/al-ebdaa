@@ -1,15 +1,14 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 
 import type { FaqItem } from '@/types'
-import { cn } from '@/lib/utils'
+// clsx, not cn(): tailwind-merge is not needed here and would ship ~9 KB to the browser.
+import { clsx as cn } from 'clsx'
 
 export function Accordion({ items, defaultOpen = 0 }: { items: FaqItem[]; defaultOpen?: number | null }) {
   const [open, setOpen] = useState<number | null>(defaultOpen)
-  const reduce = useReducedMotion()
   const base = useId()
   return (
     <div className="divide-y divide-line border-y border-line">
@@ -40,22 +39,21 @@ export function Accordion({ items, defaultOpen = 0 }: { items: FaqItem[]; defaul
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <m.div
-                  id={panel}
-                  role="region"
-                  aria-labelledby={btn}
-                  initial={reduce ? false : { height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="max-w-3xl pb-6 pe-14 leading-[1.9] text-muted">{item.a}</p>
-                </m.div>
+            {/* Always in the HTML (good for search engines); collapsed with a grid-rows transition. */}
+            <div
+              id={panel}
+              role="region"
+              aria-labelledby={btn}
+              inert={!isOpen}
+              className={cn(
+                'grid transition-[grid-template-rows,opacity] duration-200 ease-out-strong motion-reduce:transition-none',
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               )}
-            </AnimatePresence>
+            >
+              <div className="overflow-hidden">
+                <p className="max-w-3xl pb-6 pe-14 leading-[1.9] text-muted">{item.a}</p>
+              </div>
+            </div>
           </div>
         )
       })}
