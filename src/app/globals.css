@@ -85,3 +85,65 @@ html[lang='en'] body {
     animation: none;
   }
 }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #f1efe9;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid #f1efe9;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #c9a24b, #8a6a24);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d8b45e, #0b1f3a);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* Firefox (setting scrollbar-color in Chromium would disable the rules above). */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: #c9a24b #f1efe9;
+    scrollbar-width: thin;
+  }
+}
+
+/* Reading-progress line at the top of the viewport (scroll-driven, no JS). */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 60;
+    height: 3px;
+    pointer-events: none;
+    background: linear-gradient(90deg, #8a6a24, #c9a24b, #f3d58a);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  html[dir='rtl'] .scroll-progress {
+    transform-origin: right;
+    background: linear-gradient(270deg, #8a6a24, #c9a24b, #f3d58a);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+}

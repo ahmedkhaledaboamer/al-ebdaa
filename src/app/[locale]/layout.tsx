@@ -13,6 +13,7 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp'
 import { MobileBottomBar } from '@/components/layout/MobileBottomBar'
+import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { JsonLd } from '@/components/seo/JsonLd'
 
 const arabic = IBM_Plex_Sans_Arabic({
@@ -76,12 +77,14 @@ export default async function LocaleLayout({
         >
           {t.buttons.skipToContent}
         </a>
+        <div aria-hidden className="scroll-progress" />
         <Header locale={locale} t={{ nav: t.nav, buttons: t.buttons, brand: t.brand }} />
         <main id="main" className="pb-20 lg:pb-0">
           {children}
         </main>
         <Footer locale={locale} t={t} />
         <FloatingWhatsApp label={t.buttons.whatsappFloating} />
+        <ScrollToTop label={t.buttons.backToTop} />
         <MobileBottomBar callLabel={t.buttons.call} whatsappLabel={t.buttons.whatsapp} />
         <JsonLd data={businessSchema(locale, t)} />
       </body>

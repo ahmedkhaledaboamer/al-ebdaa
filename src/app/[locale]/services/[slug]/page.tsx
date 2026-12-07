@@ -15,6 +15,27 @@ import { ServiceCard } from '@/components/sections/CoreServices'
 import { buttonClass } from '@/components/ui/Button'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { JsonLd } from '@/components/seo/JsonLd'
+import type { StaticImageData } from 'next/image'
+import formationImage from '../../../../../public/images/service-formation.jpg'
+import residencyImage from '../../../../../public/images/audience-residents.jpg'
+import goldenImage from '../../../../../public/images/audience-investors.jpg'
+import labourImage from '../../../../../public/images/pages/labour.jpg'
+import passportsImage from '../../../../../public/images/pages/passports.jpg'
+import vehicleImage from '../../../../../public/images/pages/vehicle-licensing.jpg'
+import taxImage from '../../../../../public/images/pages/tax.jpg'
+import printingImage from '../../../../../public/images/pages/printing.jpg'
+
+/** Header photo per service slug. */
+const HEADER_IMAGES: Record<string, StaticImageData> = {
+  'company-formation': formationImage,
+  'residency-visas': residencyImage,
+  'golden-visa': goldenImage,
+  labour: labourImage,
+  passports: passportsImage,
+  'vehicle-licensing': vehicleImage,
+  tax: taxImage,
+  printing: printingImage,
+}
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -58,6 +79,7 @@ export default async function ServicePage({ params }: Props) {
         title={service.title[locale]}
         intro={service.description[locale]}
         icon={<Icon className="h-6 w-6" aria-hidden />}
+        image={HEADER_IMAGES[service.slug]}
         crumbs={[
           { name: t.nav.services, path: '/services' },
           { name: service.title[locale], path: `/services/${service.slug}` },

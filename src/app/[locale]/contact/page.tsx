@@ -4,6 +4,7 @@ import type { Locale, LocaleParams } from '@/types'
 import { getDictionary } from '@/lib/i18n/getDictionary'
 import { buildMetadata } from '@/lib/seo'
 import { PageHeader } from '@/components/sections/PageHeader'
+import headerImage from '../../../../public/images/pages/contact.jpg'
 import { ContactSection } from '@/components/sections/ContactSection'
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -23,6 +24,7 @@ export default async function ContactPage({ params }: LocaleParams) {
         title={t.contact.title}
         intro={t.contact.text}
         crumbs={[{ name: t.nav.contact, path: '/contact' }]}
+        image={headerImage}
       />
       <ContactSection locale={locale} t={t} title={t.nav.contact} hideHeading />
     </>

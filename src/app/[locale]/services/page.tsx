@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/sections/PageHeader'
 import { CoreServices } from '@/components/sections/CoreServices'
 import { AdditionalServices } from '@/components/sections/AdditionalServices'
 import { AudienceTabs } from '@/components/sections/AudienceTabs'
+import headerImage from '../../../../public/images/pages/services.jpg'
 import { ContactCTA } from '@/components/sections/ContactCTA'
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
         title={t.services.title}
         intro={t.services.intro}
         crumbs={[{ name: t.nav.services, path: '/services' }]}
+        image={headerImage}
       />
       <CoreServices locale={locale} t={t} showViewAll={false} hideHeading />
       <AdditionalServices t={t} />

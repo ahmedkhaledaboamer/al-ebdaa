@@ -9,6 +9,7 @@ import { About } from '@/components/sections/About'
 import { WhyUs } from '@/components/sections/WhyUs'
 import { HowItWorks } from '@/components/sections/HowItWorks'
 import { GlobalReach } from '@/components/sections/GlobalReach'
+import headerImage from '../../../../public/images/pages/about.jpg'
 import { ContactCTA } from '@/components/sections/ContactCTA'
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -23,7 +24,7 @@ export default async function AboutPage({ params }: LocaleParams) {
   return (
     <>
       <div className="pb-24">
-        <PageHeader locale={locale} t={t} title={t.about.title} crumbs={[{ name: t.nav.about, path: '/about' }]} />
+        <PageHeader locale={locale} t={t} title={t.about.title} crumbs={[{ name: t.nav.about, path: '/about' }]} image={headerImage} />
       </div>
       <StatsBar t={t} />
       <About locale={locale} t={t} showLink={false} hideTitle />

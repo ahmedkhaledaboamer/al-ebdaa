@@ -3,21 +3,10 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { defaultLocale, isLocale, localeCookie } from '@/lib/i18n/config'
 import type { Locale } from '@/types'
 
-/** Cookie (set by the language switcher) → Accept-Language → default (ar). */
+/** Arabic is the default; English only when the visitor chose it via the language switcher. */
 function detectLocale(req: NextRequest): Locale {
   const cookie = req.cookies.get(localeCookie)?.value
-  if (isLocale(cookie)) return cookie
-
-  const header = req.headers.get('accept-language') ?? ''
-  const preferred = header
-    .split(',')
-    .map((part) => {
-      const [tag, q] = part.trim().split(';q=')
-      return { lang: tag.toLowerCase().split('-')[0], q: q ? Number(q) : 1 }
-    })
-    .sort((a, b) => b.q - a.q)
-    .find((p) => isLocale(p.lang))
-  return (preferred?.lang as Locale) ?? defaultLocale
+  return isLocale(cookie) ? cookie : defaultLocale
 }
 
 export function middleware(req: NextRequest) {
