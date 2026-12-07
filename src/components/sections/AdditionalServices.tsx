@@ -3,7 +3,9 @@ import {
   ArrowUpRight,
   Baby,
   BriefcaseBusiness,
+  Car,
   CarFront,
+  Fingerprint,
   HeartPulse,
   IdCard,
   KeyRound,
@@ -35,9 +37,11 @@ const ICONS: LucideIcon[] = [
   Tag, // trademark
   Landmark, // bank accounts
   IdCard, // Emirates ID
+  Fingerprint, // Emirates ID for GCC nationals
   KeyRound, // tenancy / Ejari
   Baby, // newborn registration
   TrafficCone, // traffic fines
+  Car, // vehicle ownership renewal & traffic certificates
   BriefcaseBusiness, // PRO services
 ]
 

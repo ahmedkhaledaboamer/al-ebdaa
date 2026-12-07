@@ -11,6 +11,7 @@ const script = `(function(){
     if(done)return;done=true;
     setTimeout(function(){
       el.classList.add('is-done');
+      setTimeout(function(){el.style.display='none';},1000);
     },Math.max(0,700-(Date.now()-start)));
   }
   if(document.readyState==='complete')hide();else window.addEventListener('load',hide);

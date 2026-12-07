@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { Clock, MapPin, Navigation, Phone, ShieldCheck } from 'lucide-react'
+import { Clock, Mail, MapPin, Navigation, Phone, ShieldCheck } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
 import { serviceOptions } from '@/lib/services'
-import { mapsEmbedUrl, site, telHref, whatsappHref } from '@/lib/site'
+import { mailHref, mapsEmbedUrl, site, tel2Href, telHref, whatsappHref } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { buttonClass } from '@/components/ui/Button'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
@@ -93,6 +93,14 @@ export function ContactSection({
               <InfoRow icon={<Phone className="h-4 w-4" aria-hidden />} label={info.phoneLabel}>
                 <a href={telHref} dir="ltr" className="text-2xl font-bold tracking-tight text-white hover:text-gold">
                   {site.phoneDisplay}
+                </a>
+                <a href={tel2Href} dir="ltr" className="mt-1 text-lg font-semibold tracking-tight text-white/80 hover:text-gold">
+                  {site.phone2Display}
+                </a>
+              </InfoRow>
+              <InfoRow icon={<Mail className="h-4 w-4" aria-hidden />} label={info.emailLabel}>
+                <a href={mailHref} dir="ltr" className="break-all text-white/90 hover:text-gold">
+                  {site.email}
                 </a>
               </InfoRow>
               <InfoRow icon={<MapPin className="h-4 w-4" aria-hidden />} label={info.addressLabel}>

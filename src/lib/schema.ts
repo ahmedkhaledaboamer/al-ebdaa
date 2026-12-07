@@ -13,6 +13,14 @@ export const businessSchema = (locale: Locale, t: Dictionary) => ({
   logo: absoluteUrl(site.logo),
   image: absoluteUrl(site.logo),
   telephone: site.phoneE164,
+  email: site.email || undefined,
+  contactPoint: [site.phoneE164, site.phone2E164].map((telephone) => ({
+    '@type': 'ContactPoint',
+    telephone,
+    contactType: 'customer service',
+    areaServed: 'AE',
+    availableLanguage: ['Arabic', 'English'],
+  })),
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street[locale],

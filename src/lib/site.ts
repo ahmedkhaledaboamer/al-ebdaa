@@ -4,7 +4,10 @@ export const site = {
   phoneDisplay: '0563638203',
   phoneE164: '+971563638203',
   whatsappNumber: '971563638203',
-  email: '', // [info@your-domain.ae]
+  /** Second line (calls). */
+  phone2Display: '0509927200',
+  phone2E164: '+971509927200',
+  email: 'mutamayiz22@gmail.com',
   logo: '/images/logo.png',
   /** Fill in real profiles; empty values are left out of JSON-LD. */
   social: {
@@ -28,6 +31,8 @@ export const site = {
 } as const
 
 export const telHref = `tel:${site.phoneE164}`
+export const tel2Href = `tel:${site.phone2E164}`
+export const mailHref = `mailto:${site.email}`
 
 export function whatsappHref(message?: string) {
   const base = `https://wa.me/${site.whatsappNumber}`

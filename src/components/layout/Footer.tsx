@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { Clock, MapPin, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
 import { navItems } from '@/lib/nav'
 import { services } from '@/lib/services'
 import { localePath } from '@/lib/i18n/config'
-import { site, telHref, whatsappHref } from '@/lib/site'
+import { mailHref, site, tel2Href, telHref, whatsappHref } from '@/lib/site'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
@@ -63,6 +63,18 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
               <a href={telHref} className="flex items-center gap-3 text-white/80 hover:text-white">
                 <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden />
                 <span dir="ltr">{site.phoneDisplay}</span>
+              </a>
+            </li>
+            <li>
+              <a href={tel2Href} className="flex items-center gap-3 text-white/80 hover:text-white">
+                <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden />
+                <span dir="ltr">{site.phone2Display}</span>
+              </a>
+            </li>
+            <li>
+              <a href={mailHref} className="flex items-center gap-3 text-white/80 hover:text-white">
+                <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden />
+                <span dir="ltr" className="break-all">{site.email}</span>
               </a>
             </li>
             <li>

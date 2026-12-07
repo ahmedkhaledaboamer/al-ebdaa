@@ -117,9 +117,11 @@
       "Trademark registration",
       "Assistance with corporate bank accounts",
       "Emirates ID services",
+      "Emirates ID issuance & renewal for GCC nationals",
       "Tenancy contracts and registration (Ejari)",
       "Newborn registration and children's residency",
       "Traffic fines inquiry and payment",
+      "Vehicle ownership renewal & traffic certificates",
       "PRO services for companies"
     ],
     "eyebrow": "More services",
@@ -313,7 +315,8 @@
       "visitUs": "Visit our office",
       "formTitle": "Send us a message",
       "formSubtitle": "Fill in the form and one of our advisors will get back to you shortly.",
-      "privacy": "Your details are confidential and never shared."
+      "privacy": "Your details are confidential and never shared.",
+      "emailLabel": "Email"
     }
   },
   "footer": {
