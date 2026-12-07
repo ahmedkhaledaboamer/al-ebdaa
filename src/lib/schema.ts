@@ -1,0 +1,59 @@
+import type { Crumb, Dictionary, FaqItem, Locale } from '@/types'
+import type { Service } from './services'
+import { absoluteUrl, site } from './site'
+
+export const businessSchema = (locale: Locale, t: Dictionary) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#business`,
+  name: site.name[locale],
+  alternateName: site.name[locale === 'ar' ? 'en' : 'ar'],
+  description: t.meta.description,
+  url: absoluteUrl(`/${locale}`),
+  logo: absoluteUrl(site.logo),
+  image: absoluteUrl(site.logo),
+  telephone: site.phoneE164,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street[locale],
+    addressRegion: site.address.area[locale],
+    addressLocality: site.address.locality,
+    addressCountry: site.address.country,
+  },
+  hasMap: site.maps.url,
+  areaServed: { '@type': 'City', name: 'Dubai' },
+  openingHours: site.openingHours,
+  sameAs: Object.values(site.social).filter(Boolean),
+})
+
+export const faqSchema = (items: FaqItem[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.q,
+    acceptedAnswer: { '@type': 'Answer', text: i.a },
+  })),
+})
+
+export const serviceSchema = (locale: Locale, s: Service) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title[locale],
+  description: s.description[locale],
+  serviceType: s.title.en,
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: { '@type': 'City', name: 'Dubai' },
+  url: absoluteUrl(`/${locale}/services/${s.slug}`),
+})
+
+export const breadcrumbSchema = (items: Crumb[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    item: absoluteUrl(it.path),
+  })),
+})

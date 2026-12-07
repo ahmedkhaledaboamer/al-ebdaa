@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "title": "Documents Clearing Dubai | Company Setup, Visas & Golden Visa – Al Ebdaa Al Motamayez",
+    "description": "Al Ebdaa Al Motamayez offers documents clearing in Dubai: company formation, residency visas, Golden Visa, vehicle licensing, labour and tax services. Call 0563638203.",
+    "keywords": [
+      "documents clearing Dubai",
+      "company formation Dubai",
+      "Golden Visa Dubai",
+      "visa renewal Dubai",
+      "PRO services Dubai",
+      "typing center Dubai"
+    ]
+  },
+  "brand": {
+    "name": "Al Ebdaa Al Motamayez",
+    "tagline": "Documents Clearing",
+    "logoAlt": "Al Ebdaa Al Motamayez logo — Burj Khalifa, UAE flag and a check mark"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "whyUs": "Why Us",
+    "howItWorks": "How It Works",
+    "testimonials": "Testimonials",
+    "faq": "FAQ",
+    "contact": "Contact"
+  },
+  "buttons": {
+    "call": "Call Now",
+    "whatsapp": "WhatsApp",
+    "switchLocale": "عربي",
+    "switchLocaleLabel": "التبديل إلى العربية",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "whatsappFloating": "Chat with us on WhatsApp"
+  },
+  "hero": {
+    "headlineLead": "We Handle Your Government Transactions in Dubai —",
+    "headlineAccent": "So You Don't Have To",
+    "text": "Al Ebdaa Al Motamayez is your trusted partner for fast, accurate and transparently priced services for residents, investors and business owners.",
+    "ctaWhatsapp": "Chat on WhatsApp",
+    "ctaCall": "Call Us 0563638203",
+    "points": [
+      "Fast turnaround",
+      "Transparent pricing",
+      "Follow-up until delivery"
+    ],
+    "imageAlt": "Dubai skyline with Burj Khalifa at blue hour",
+    "status": {
+      "residency": "Residency approved",
+      "license": "Company license issued",
+      "golden": "Golden Visa",
+      "goldenState": "Submitted · under review",
+      "done": "Done",
+      "today": "Today"
+    }
+  },
+  "stats": [
+    {
+      "value": "10",
+      "suffix": "+",
+      "label": "Years of Experience"
+    },
+    {
+      "value": "5000",
+      "suffix": "+",
+      "label": "Transactions Completed"
+    },
+    {
+      "value": "3000",
+      "suffix": "+",
+      "label": "Happy Clients"
+    },
+    {
+      "value": "98",
+      "suffix": "%",
+      "label": "Client Satisfaction"
+    }
+  ],
+  "about": {
+    "title": "Local Expertise, Complete Peace of Mind",
+    "body": "Al Ebdaa Al Motamayez is a Dubai-based documents clearing and transaction follow-up company. We serve individuals, families, investors and companies by handling complex government procedures, saving you time, effort and repeated visits to government offices. Our team knows the entities and procedures well and follows every transaction step by step until it is delivered to you.",
+    "visionLabel": "Our Vision",
+    "vision": "To be the first choice for government transaction services in Dubai.",
+    "missionLabel": "Our Mission",
+    "mission": "To simplify procedures and deliver fast, accurate and reliable service that respects our clients' time and privacy.",
+    "valuesLabel": "Our Values",
+    "values": [
+      "Integrity",
+      "Speed",
+      "Accuracy",
+      "Confidentiality",
+      "Respect"
+    ],
+    "imageAlt": "A team member organising a client’s passport and official documents in a folder",
+    "readMore": "More about us"
+  },
+  "services": {
+    "title": "Our Core Services",
+    "intro": "Everything you need, in one place.",
+    "cta": "Request Service",
+    "viewAll": "View all services"
+  },
+  "additional": {
+    "title": "Other Services You May Need",
+    "items": [
+      "Trade license renewal and activity amendments",
+      "Visit and tourist visas and extensions",
+      "Health insurance for individuals and companies",
+      "Vehicle insurance",
+      "Document and certificate attestation",
+      "Certified legal translation",
+      "Trademark registration",
+      "Assistance with corporate bank accounts",
+      "Emirates ID services",
+      "Tenancy contracts and registration (Ejari)",
+      "Newborn registration and children's residency",
+      "Traffic fines inquiry and payment",
+      "PRO services for companies"
+    ],
+    "eyebrow": "More services",
+    "intro": "Beyond our core services, we handle the everyday transactions individuals and companies in Dubai need. Tap any service to ask about it directly on WhatsApp.",
+    "ctaTitle": "Can’t find the service you need?",
+    "ctaText": "Tell us what you need and we’ll point you to the right procedure within minutes.",
+    "ctaButton": "Ask us on WhatsApp",
+    "ask": "Ask about this"
+  },
+  "audience": {
+    "title": "Services Designed for You",
+    "eyebrow": "Who we serve",
+    "intro": "Whether you live here, are planning an investment, or already run a company, choose your profile and see what we can handle for you.",
+    "cta": "Ask about services for",
+    "servicesCount": "services",
+    "allServices": "All services",
+    "tabs": [
+      {
+        "id": "residents",
+        "label": "Residents",
+        "items": [
+          "Residency visas and renewals",
+          "Family and children's visas",
+          "Emirates ID",
+          "Vehicle licensing",
+          "Document attestation",
+          "Health insurance"
+        ],
+        "headline": "Settling in Dubai with your family starts here",
+        "desc": "From your first residency to renewals and family and children’s visas, we handle the paperwork so you don’t have to visit government offices."
+      },
+      {
+        "id": "investors",
+        "label": "Investors",
+        "items": [
+          "Company formation",
+          "Golden Visa",
+          "Investor visas",
+          "Bank accounts",
+          "Tax registration",
+          "Trademark registration"
+        ],
+        "headline": "Turn your idea into a licensed company, step by step",
+        "desc": "We guide you from choosing the activity and license to the Golden Visa and a corporate bank account, with clear costs and timelines."
+      },
+      {
+        "id": "business",
+        "label": "Business Owners",
+        "items": [
+          "License renewals",
+          "Labour services",
+          "PRO services",
+          "Tax filings",
+          "Insurance",
+          "Printing and documents"
+        ],
+        "headline": "Focus on your business, we’ll handle the transactions",
+        "desc": "End-to-end PRO services for license renewals, employee transactions and tax, with regular follow-up and reminders before deadlines."
+      }
+    ]
+  },
+  "whyUs": {
+    "title": "Why Choose Al Ebdaa Al Motamayez?",
+    "items": [
+      {
+        "icon": "zap",
+        "title": "Fast Turnaround",
+        "text": "We complete your transaction in the shortest possible time."
+      },
+      {
+        "icon": "receipt",
+        "title": "Transparent Pricing",
+        "text": "Know the cost upfront, with no surprises."
+      },
+      {
+        "icon": "landmark",
+        "title": "Government Expertise",
+        "text": "We know the procedures and requirements precisely."
+      },
+      {
+        "icon": "lock",
+        "title": "Full Confidentiality",
+        "text": "Your documents and data are safe with us."
+      },
+      {
+        "icon": "bell",
+        "title": "Follow-up Until Delivery",
+        "text": "We update you at every stage."
+      },
+      {
+        "icon": "languages",
+        "title": "Arabic & English Support",
+        "text": "We communicate in the language you prefer."
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "intro": "A clear, simple process from your first message to receiving your completed transaction — no repeated visits, no hassle.",
+    "ctaText": "The first step takes just a minute.",
+    "ctaButton": "Start now on WhatsApp",
+    "stepLabel": "Step",
+    "title": "Just Four Simple Steps",
+    "steps": [
+      {
+        "title": "Contact Us",
+        "text": "Via WhatsApp, phone or the form, and tell us what you need."
+      },
+      {
+        "title": "Send Your Documents",
+        "text": "We tell you exactly what is required and you send it easily."
+      },
+      {
+        "title": "We Follow Up",
+        "text": "We submit and track your request with the relevant authorities and keep you updated."
+      },
+      {
+        "title": "We Deliver",
+        "text": "You receive your completed transaction, ready to use."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "What Our Clients Say",
+    "note": "Replace with 3–6 real client reviews (first name + nationality or business type). Please do not publish fake reviews.",
+    "slotLabel": "Review slot",
+    "slotQuote": "[Real client review]",
+    "slotName": "[First name]",
+    "slotMeta": "[Nationality or business type]"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "viewAll": "See all questions",
+    "items": [
+      {
+        "q": "How long does a residency transaction take?",
+        "a": "It depends on the transaction type and authority. We give you an expected timeframe after reviewing your case."
+      },
+      {
+        "q": "What documents are required?",
+        "a": "It varies by service, but usually includes a passport, Emirates ID and photos. Contact us and we will give you the full list."
+      },
+      {
+        "q": "Do I need to visit your office?",
+        "a": "In most cases, no. We can handle everything remotely via WhatsApp."
+      },
+      {
+        "q": "Do you tell me the cost upfront?",
+        "a": "Yes. We explain government fees and service fees before we start."
+      },
+      {
+        "q": "Is my data safe?",
+        "a": "Yes. We keep everything strictly confidential and only share documents with the authority handling your transaction."
+      },
+      {
+        "q": "Do you serve companies?",
+        "a": "Yes. We offer PRO services, license renewals, labour and tax services for businesses."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Ready to Start? Contact Us Now",
+    "text": "Write or call us and we will reply as soon as possible.",
+    "form": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "service": "Service Needed",
+      "servicePlaceholder": "Choose a service",
+      "serviceOther": "Other",
+      "message": "Your Message",
+      "submit": "Send",
+      "sending": "Sending…",
+      "success": "Thank you — your message has been received. We will contact you shortly.",
+      "error": "Something went wrong. Please try again or message us on WhatsApp.",
+      "required": "This field is required",
+      "invalidPhone": "Enter a valid UAE phone number",
+      "invalidEmail": "Enter a valid email address",
+      "optional": "optional"
+    },
+    "info": {
+      "title": "Contact details",
+      "phoneLabel": "Phone / WhatsApp",
+      "addressLabel": "Address",
+      "address": "Mai Tower, Al Nahda 1 — Al Qusais, Dubai, UAE",
+      "hoursLabel": "Working hours",
+      "hours": "Mon–Sat, 9:00 AM – 9:00 PM",
+      "directions": "Get directions",
+      "openMap": "Open in Google Maps",
+      "mapTitle": "Al Ebdaa Al Motamayez office on the map — Mai Tower, Al Nahda 1, Dubai",
+      "visitUs": "Visit our office",
+      "formTitle": "Send us a message",
+      "formSubtitle": "Fill in the form and one of our advisors will get back to you shortly.",
+      "privacy": "Your details are confidential and never shared."
+    }
+  },
+  "footer": {
+    "bio": "A Dubai-based documents clearing and transaction follow-up company serving individuals, families, investors and companies.",
+    "quickLinks": "Quick Links",
+    "servicesLabel": "Services",
+    "contactLabel": "Contact",
+    "language": "Language",
+    "copyright": "Al Ebdaa Al Motamayez Documents Clearing — All Rights Reserved © 2026"
+  },
+  "servicePage": {
+    "breadcrumbLabel": "Breadcrumb",
+    "whatWeDo": "What we handle for you",
+    "related": "Related services",
+    "otherServices": "Other core services",
+    "askWhatsapp": "Ask about this service on WhatsApp",
+    "whatsappMessage": "Hello, I would like to ask about: "
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The link may be wrong, or the page may have moved.",
+    "back": "Back to home"
+  },
+  "reach": {
+    "eyebrow": "Strategic location",
+    "title": "From the heart of Dubai, serving clients across the Gulf and the world",
+    "text": "Our clients come from the GCC, the wider Arab world, Europe and Asia. Start your transaction remotely on WhatsApp before you even land in Dubai, and we follow it through until delivery.",
+    "points": [
+      "Remote transactions, no office visit needed",
+      "Real-time updates on WhatsApp",
+      "A team fluent in Arabic and English"
+    ],
+    "legendGcc": "GCC countries",
+    "legendOther": "Other markets",
+    "ctaWhatsapp": "Start remotely",
+    "ctaContact": "Contact us",
+    "mapLabel": "Map showing Dubai connected to Riyadh, Doha, Kuwait, Muscat, Cairo, Istanbul, London, Berlin, Moscow, Karachi, New Delhi and Mumbai"
+  }
+}
