@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { Menu, Phone } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
@@ -65,7 +65,7 @@ export function Header({ locale, t }: { locale: Locale; t: HeaderDict }) {
                 return (
                   <li key={item.key} className="relative">
                     {active && (
-                      <motion.span
+                      <m.span
                         layoutId="nav-pill"
                         aria-hidden
                         className="absolute inset-0 rounded-full bg-navy shadow-[0_6px_16px_-8px_rgb(11_31_58/0.7)]"

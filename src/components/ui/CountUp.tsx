@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'framer-motion'
 
 const format = (n: number) => n.toLocaleString('en')
+/** Same curve as the rest of the site: cubic-bezier(0.23, 1, 0.32, 1) ≈ easeOutQuint. */
+const ease = (t: number) => 1 - Math.pow(1 - t, 5)
 
 /**
  * Counts up when scrolled into view. The final value is always in the HTML (visually hidden)
@@ -13,17 +14,40 @@ const format = (n: number) => n.toLocaleString('en')
 export function CountUp({ value }: { value: string }) {
   const target = Number(value)
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -40px 0px' })
-  const reduce = useReducedMotion()
   const [n, setN] = useState(0)
 
   useEffect(() => {
-    if (Number.isNaN(target)) return
-    if (reduce) return setN(target)
-    if (!inView) return
-    const c = animate(0, target, { duration: 1.6, ease: [0.23, 1, 0.32, 1], onUpdate: (v) => setN(Math.round(v)) })
-    return () => c.stop()
-  }, [inView, reduce, target])
+    const el = ref.current
+    if (Number.isNaN(target) || !el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') {
+      setN(target)
+      return
+    }
+    let frame = 0
+    const run = () => {
+      const start = performance.now()
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / 1600)
+        setN(Math.round(ease(t) * target))
+        if (t < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect()
+          run()
+        }
+      },
+      { rootMargin: '0px 0px -40px 0px' }
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [target])
 
   if (Number.isNaN(target)) return <span className="text-gold-700">{value}</span>
 

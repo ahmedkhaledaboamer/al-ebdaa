@@ -1,7 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 
 import type { FaqItem } from '@/types'
@@ -42,7 +42,7 @@ export function Accordion({ items, defaultOpen = 0 }: { items: FaqItem[]; defaul
             </h3>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   id={panel}
                   role="region"
                   aria-labelledby={btn}
@@ -53,7 +53,7 @@ export function Accordion({ items, defaultOpen = 0 }: { items: FaqItem[]; defaul
                   className="overflow-hidden"
                 >
                   <p className="max-w-3xl pb-6 pe-14 leading-[1.9] text-muted">{item.a}</p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

@@ -1,21 +1,25 @@
 /**
  * First-paint preloader. Plain server-rendered markup + an inline script so it shows
- * instantly, before any JS bundle loads. It lifts away (curtain wipe) once the page has
- * loaded, never flashes (min 700ms) and never blocks (max 3.5s).
- * Client-side navigations keep the layout mounted, so it only runs on full page loads.
+ * instantly, before any JS bundle loads.
+ * Speed rules: it only plays on the first page of a visit (later full loads skip it before
+ * first paint), lifts as soon as the document is parsed (it does not wait for images),
+ * never flashes (min 450ms) and never blocks for long (max 1.8s).
+ * Client-side navigations keep the layout mounted, so it never re-runs on them.
  */
 const script = `(function(){
   var el=document.getElementById('preloader');if(!el)return;
+  var seen=false;try{seen=sessionStorage.getItem('pl-seen')==='1';sessionStorage.setItem('pl-seen','1');}catch(e){}
+  if(seen){el.style.display='none';return;}
   var start=Date.now(),done=false;
   function hide(){
     if(done)return;done=true;
     setTimeout(function(){
       el.classList.add('is-done');
       setTimeout(function(){el.style.display='none';},1000);
-    },Math.max(0,700-(Date.now()-start)));
+    },Math.max(0,450-(Date.now()-start)));
   }
-  if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
-  setTimeout(hide,3500);
+  if(document.readyState!=='loading')hide();else document.addEventListener('DOMContentLoaded',hide);
+  setTimeout(hide,1800);
 })();`
 
 export function Preloader({ label }: { label: string }) {
@@ -39,7 +43,7 @@ export function Preloader({ label }: { label: string }) {
       </div>
       <script dangerouslySetInnerHTML={{ __html: script }} />
       <noscript>
-        <style>{'#preloader{display:none}'}</style>
+        <style>{'#preloader{display:none}.reveal{opacity:1;transform:none}'}</style>
       </noscript>
     </>
   )

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { ChevronRight, Phone, X } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
@@ -46,7 +46,7 @@ export function MobileMenu({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
@@ -97,7 +97,7 @@ export function MobileMenu({
             </a>
             <LanguageSwitcher locale={locale} label={t.buttons.switchLocale} ariaLabel={t.buttons.switchLocaleLabel} />
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

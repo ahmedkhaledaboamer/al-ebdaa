@@ -7,7 +7,7 @@ import '../globals.css'
 
 import { dirFor, isLocale, locales } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/getDictionary'
-import { businessSchema } from '@/lib/schema'
+import { businessSchema, websiteSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -16,6 +16,7 @@ import { MobileBottomBar } from '@/components/layout/MobileBottomBar'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { Preloader } from '@/components/layout/Preloader'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { MotionProvider } from '@/components/motion/MotionProvider'
 
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
@@ -80,15 +81,18 @@ export default async function LocaleLayout({
           {t.buttons.skipToContent}
         </a>
         <div aria-hidden className="scroll-progress" />
-        <Header locale={locale} t={{ nav: t.nav, buttons: t.buttons, brand: t.brand }} />
-        <main id="main" className="pb-20 lg:pb-0">
-          {children}
-        </main>
-        <Footer locale={locale} t={t} />
+        <MotionProvider>
+          <Header locale={locale} t={{ nav: t.nav, buttons: t.buttons, brand: t.brand }} />
+          <main id="main" className="pb-20 lg:pb-0">
+            {children}
+          </main>
+          <Footer locale={locale} t={t} />
+        </MotionProvider>
         <FloatingWhatsApp label={t.buttons.whatsappFloating} />
         <ScrollToTop label={t.buttons.backToTop} />
         <MobileBottomBar callLabel={t.buttons.call} whatsappLabel={t.buttons.whatsapp} />
         <JsonLd data={businessSchema(locale, t)} />
+        <JsonLd data={websiteSchema(locale)} />
       </body>
     </html>
   )

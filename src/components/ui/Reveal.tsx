@@ -1,35 +1,53 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
-/** Fade-up on scroll. Renders static content when the user prefers reduced motion. */
+/**
+ * Fade-up on scroll. CSS transition + one IntersectionObserver — no animation library,
+ * so it costs nothing on the critical path. Reduced motion and no-JS are handled in CSS
+ * (see `.reveal` in globals.css).
+ */
 export function Reveal({
   children,
   delay = 0,
   className,
-  as = 'div',
+  as: Tag = 'div',
 }: {
   children: ReactNode
   delay?: number
   className?: string
   as?: 'div' | 'li' | 'article'
 }) {
-  const reduce = useReducedMotion()
-  if (reduce) {
-    const Tag = as
-    return <Tag className={className}>{children}</Tag>
-  }
-  const M = motion[as]
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (typeof IntersectionObserver === 'undefined') {
+      el.classList.add('is-in')
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.classList.add('is-in')
+          io.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -60px 0px' }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const style = delay ? ({ '--reveal-delay': `${delay}s` } as CSSProperties) : undefined
   return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-      transition={{ duration: 0.3, delay, ease: [0.23, 1, 0.32, 1] }}
+    <Tag
+      ref={ref as never}
+      className={className ? `reveal ${className}` : 'reveal'}
+      style={style}
     >
       {children}
-    </M>
+    </Tag>
   )
 }

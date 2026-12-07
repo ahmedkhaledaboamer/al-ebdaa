@@ -100,7 +100,7 @@ export function GlobalReach({ locale, t }: { locale: Locale; t: Dictionary }) {
             </defs>
 
             {/* Land */}
-            <path d={map.dotsPath} stroke="white" strokeOpacity="0.16" strokeWidth="0.42" strokeLinecap="round" />
+            <image href="/reach-dots.svg" x="0" y="0" width={map.width} height={map.height} preserveAspectRatio="none" />
 
             {/* Arcs */}
             <g fill="none" strokeLinecap="round">

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { BadgeCheck, Building2, Crown } from 'lucide-react'
 
 import type { Dictionary } from '@/types'
@@ -75,7 +75,7 @@ function GlassCard({ icon, title, meta, badge }: { icon: ReactNode; title: strin
 function Float({ children, delay, className }: { children: ReactNode; delay: number; className?: string }) {
   const reduce = useReducedMotion()
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={reduce ? false : { opacity: 0, y: 10 }}
       animate={reduce ? undefined : { opacity: 1, y: [0, -6, 0] }}
@@ -85,14 +85,14 @@ function Float({ children, delay, className }: { children: ReactNode; delay: num
       }}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
 function Progress() {
   const reduce = useReducedMotion()
   return (
-    <motion.div
+    <m.div
       className="h-full rounded-full bg-gold ltr:origin-left rtl:origin-right"
       initial={reduce ? false : { scaleX: 0.2 }}
       animate={{ scaleX: 0.68 }}

@@ -346,3 +346,26 @@ body::after {
     animation: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Reveal on scroll (src/components/ui/Reveal.tsx). Pure CSS transition; JS only
+   adds `.is-in`. No-JS visitors get the content via the <noscript> override.
+--------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1) var(--reveal-delay, 0s),
+    transform 0.3s cubic-bezier(0.23, 1, 0.32, 1) var(--reveal-delay, 0s);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

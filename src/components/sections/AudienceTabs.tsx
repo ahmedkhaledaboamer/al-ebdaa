@@ -3,7 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BriefcaseBusiness, Check, House, TrendingUp, type LucideIcon } from 'lucide-react'
 
 import type { Dictionary, Locale } from '@/types'
@@ -99,7 +99,7 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                 )}
               >
                 {selected && (
-                  <motion.span
+                  <m.span
                     layoutId="audience-pill"
                     className="absolute inset-0 rounded-xl bg-navy shadow-[0_8px_20px_-10px_rgb(11_31_58/0.7)]"
                     transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }}
@@ -121,7 +121,7 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
         >
           <div className="relative min-h-72 overflow-hidden sm:min-h-96 lg:col-span-5 lg:min-h-[32rem]">
             <AnimatePresence initial={false}>
-              <motion.div
+              <m.div
                 key={tab.id}
                 className="absolute inset-0"
                 initial={reduce ? false : { opacity: 0, scale: 1.04 }}
@@ -137,12 +137,12 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className={cn('object-cover', visual.position)}
                 />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
             <div className="absolute inset-0 bg-linear-to-t from-navy-900/80 via-navy-900/10 to-transparent" />
 
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={tab.id} {...fade(10)} className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7">
+              <m.div key={tab.id} {...fade(10)} className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7">
                 <div className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-2.5 pe-4 text-white shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-navy-900">
                     <visual.icon className="h-5 w-5" aria-hidden />
@@ -154,13 +154,13 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                     </span>
                   </span>
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
 
           <div className="flex flex-col p-7 sm:p-10 lg:col-span-7 lg:p-12">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={tab.id} {...fade()} className="flex flex-1 flex-col">
+              <m.div key={tab.id} {...fade()} className="flex flex-1 flex-col">
                 <h3 className="text-balance text-2xl font-bold leading-snug tracking-tight text-navy sm:text-3xl">
                   {tab.headline}
                 </h3>
@@ -201,7 +201,7 @@ export function AudienceTabs({ locale, audience }: { locale: Locale; audience: D
                     />
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>
