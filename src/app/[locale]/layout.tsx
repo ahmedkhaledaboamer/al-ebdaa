@@ -38,7 +38,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.name.en,
   formatDetection: { telephone: false },
-  icons: { icon: '/favicon.ico', apple: '/icons/apple-touch-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico?v=2', sizes: '48x48' },
+      { url: '/icons/favicon-32.png?v=2', sizes: '32x32', type: 'image/png' },
+      { url: '/icons/favicon-96.png?v=2', sizes: '96x96', type: 'image/png' },
+      { url: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico?v=2',
+    apple: '/icons/apple-touch-icon.png?v=2',
+  },
 }
 
 export const viewport: Viewport = {
