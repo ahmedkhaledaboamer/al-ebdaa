@@ -20,7 +20,7 @@ export function HeroVisual({ status: s, imageAlt }: { status: Dictionary['hero']
           sizes="(min-width: 1024px) 40vw, 90vw"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-navy via-navy/10 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-transparent to-transparent" />
       </div>
 
       <Float delay={0} className="absolute start-[-4%] top-[10%] sm:start-[-8%]">
